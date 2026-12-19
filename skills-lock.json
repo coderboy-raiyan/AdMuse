@@ -34,6 +34,20 @@
       "skillPath": "skills/clerk-setup/SKILL.md",
       "source": "clerk/skills",
       "sourceType": "github"
+    },
+    "cloudinary-next": {
+      "commit": "510ad2297dec9397d0825dcb0bcbf5b50a03e701",
+      "computedHash": "4e90f742fc193ed4760bc3d05710d3753ac28ae6a4b150c5b4a303f98fad3e91",
+      "skillPath": "skills/frameworks/cloudinary-next/SKILL.md",
+      "source": "cloudinary-devs/skills",
+      "sourceType": "github"
+    },
+    "cloudinary-upload": {
+      "commit": "510ad2297dec9397d0825dcb0bcbf5b50a03e701",
+      "computedHash": "76e3ef367ae47814f103f33c5546f760305562436800432c7af1fbef7af32f32",
+      "skillPath": "skills/platform/cloudinary-upload/SKILL.md",
+      "source": "cloudinary-devs/skills",
+      "sourceType": "github"
     }
   },
   "version": 2
