@@ -67,14 +67,14 @@ export function Board() {
         <Typography />
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-[389fr_308fr_316fr_318fr]">
+      <div className="grid gap-5 md:grid-cols-2 board:grid-cols-[389fr_308fr_316fr_318fr]">
         <Buttons />
         <Pills />
         <Forms />
         <Cards />
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-[399fr_279fr_328fr_324fr]">
+      <div className="grid gap-5 md:grid-cols-2 board:grid-cols-[399fr_279fr_328fr_324fr]">
         <ImageStyles />
         <Navigation />
         <OtherElements />
@@ -180,7 +180,7 @@ function Typography() {
 
 function Buttons() {
   return (
-    <Panel title="Buttons" className="xl:h-52.5">
+    <Panel title="Buttons" className="board:h-52.5">
       <div className="mt-3.5 grid grid-cols-[172fr_158fr] gap-x-3 gap-y-2.5">
         <Button icon={Sparkles}>Primary</Button>
         <Button variant="action" icon={Zap}>
@@ -201,9 +201,9 @@ function Buttons() {
 
 function Pills() {
   return (
-    <Panel title="Pills / Tags" className="xl:h-52.5 xl:px-5">
+    <Panel title="Pills / Tags" className="board:h-52.5 board:px-5">
       <div className="mt-4 flex flex-col gap-4.5">
-        <div className="flex flex-wrap gap-5">
+        <div className="flex flex-wrap gap-4">
           <Badge tone="pro" icon={Zap}>
             Pro
           </Badge>
@@ -214,7 +214,7 @@ function Pills() {
           <Badge dot>AI Enhanced</Badge>
           <Badge icon={Box}>Generated</Badge>
         </div>
-        <div className="flex justify-between gap-2">
+        <div className="flex max-w-72 justify-between gap-2">
           <ChoicePill selected>1:1</ChoicePill>
           <ChoicePill>4:5</ChoicePill>
           <ChoicePill>16:9</ChoicePill>
@@ -226,7 +226,7 @@ function Pills() {
 
 function Forms() {
   return (
-    <Panel title="Form elements" className="xl:h-52.5 xl:px-5.5">
+    <Panel title="Form elements" className="board:h-52.5 board:px-5.5">
       <div className="mt-3.5 flex flex-col items-start gap-2.5">
         <TextField label="Email address" type="email" placeholder="Email address" icon={Mail} />
         <PasswordField label="Password" defaultValue="password" autoComplete="off" />
@@ -240,7 +240,7 @@ function Forms() {
 
 function Cards() {
   return (
-    <Panel title="Cards / Containers" className="xl:h-52.5 xl:px-2.5">
+    <Panel title="Cards / Containers" className="board:h-52.5 board:px-2.5">
       <div className="mt-4">
         <ActionCard icon={ImageIcon} title="Generate Ad" description="Create product ads with AI." />
       </div>
@@ -250,7 +250,7 @@ function Cards() {
 
 function ImageStyles() {
   return (
-    <Panel title="Image styles" className="xl:h-51.5 xl:px-6">
+    <Panel title="Image styles" className="board:h-51.5 board:px-6">
       <div className="mt-4 grid grid-cols-[131fr_110fr_96fr] gap-2.5">
         <ImageTile src={perfume} alt="Perfume bottle" className="h-34 w-full" />
         <ImageTile src={lily} alt="White lily" className="h-34 w-full" />
@@ -262,7 +262,7 @@ function ImageStyles() {
 
 function Navigation() {
   return (
-    <Panel title="Navigation" className="xl:h-51.5 xl:px-7">
+    <Panel title="Navigation" className="board:h-51.5 board:px-7">
       <nav aria-label="Navigation example" className="mt-2.5 flex flex-col gap-1.75">
         <NavItem href="#" icon={House} active>
           Home
@@ -283,8 +283,8 @@ function Navigation() {
 
 function OtherElements() {
   return (
-    <Panel title="Other elements" className="xl:h-51.5 xl:px-6">
-      <div className="mt-4 flex flex-wrap gap-3.5">
+    <Panel title="Other elements" className="board:h-51.5 board:px-6">
+      <div className="mt-4 flex max-w-70 justify-between gap-1">
         <IconButton icon={Upload} label="Upload" />
         <IconButton icon={Download} label="Download" />
         <IconButton icon={Pencil} label="Edit" />
@@ -302,7 +302,7 @@ function OtherElements() {
 
 function Spacing() {
   return (
-    <Panel title="Spacing" note="(8pt system)" className="xl:h-51.5 xl:px-6">
+    <Panel title="Spacing" note="(8pt system)" className="board:h-51.5 board:px-6">
       <ul className="mt-5 flex items-end justify-between gap-2 px-1">
         {spacing.map((item) => (
           <li key={item.step} className="flex flex-col items-center gap-2">

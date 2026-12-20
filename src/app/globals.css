@@ -2,6 +2,9 @@
 
 /* Tailwind's defaults are reset: only the tokens below exist (plan 01). */
 @theme {
+  /* The board's four-column rows need this much width; below it they are two. */
+  --breakpoint-board: 90rem;
+
   --color-*: initial;
   --font-*: initial;
   --text-*: initial;
