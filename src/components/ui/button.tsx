@@ -1,6 +1,7 @@
 import { LoaderCircle, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import type { ComponentProps } from "react";
-import { cx, interactive } from "./styles";
+import { cx, focusRing, interactive } from "./styles";
 
 const variants = {
   primary:
@@ -10,6 +11,36 @@ const variants = {
   secondary: "border-line enabled:hovered:bg-sand",
   ghost: "border-mint-soft bg-mint-soft enabled:hovered:border-teal enabled:hovered:bg-mint",
 };
+
+// Links are never disabled, so their variants react without `enabled:`.
+const linkVariants: Record<keyof typeof variants, string> = {
+  primary: "border-black bg-black text-cream hovered:bg-ink hovered:shadow-glow-teal",
+  action: "border-yellow bg-yellow text-ink hovered:brightness-105 hovered:shadow-glow-mint",
+  secondary: "border-line hovered:bg-sand",
+  ghost: "border-mint-soft bg-mint-soft hovered:border-teal hovered:bg-mint",
+};
+
+const shape =
+  "inline-flex h-10 items-center justify-center gap-3 rounded-full border px-5 font-display text-ui font-semibold tracking-caps whitespace-nowrap uppercase";
+
+/** A link drawn as a button: navigation and downloads stay real anchors. */
+export function ButtonLink({
+  variant = "primary",
+  icon: Icon,
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof Link> & { variant?: keyof typeof variants; icon?: LucideIcon }) {
+  return (
+    <Link
+      className={cx(shape, "transition", focusRing, linkVariants[variant], className)}
+      {...props}
+    >
+      {Icon && <Icon className="size-5" aria-hidden="true" />}
+      {children}
+    </Link>
+  );
+}
 
 export type ButtonProps = ComponentProps<"button"> & {
   variant?: keyof typeof variants;
@@ -33,7 +64,8 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cx(
-        "inline-flex h-10 items-center justify-center gap-3 rounded-full border px-5 font-display text-ui font-semibold tracking-caps whitespace-nowrap uppercase enabled:pressed:scale-95 disabled:aria-busy:cursor-wait disabled:aria-busy:opacity-100",
+        shape,
+        "enabled:pressed:scale-95 disabled:aria-busy:cursor-wait disabled:aria-busy:opacity-100",
         interactive,
         variants[variant],
         className,

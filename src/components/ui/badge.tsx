@@ -7,6 +7,7 @@ const tones = {
   free: "border-sand bg-sand px-4.5 text-label",
   new: "border-line px-4 text-label",
   tag: "border-line-soft px-3 text-micro",
+  soft: "border-mint-soft bg-mint-soft px-4 text-label",
 };
 
 export function Badge({

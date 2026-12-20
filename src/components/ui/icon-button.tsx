@@ -3,8 +3,9 @@ import type { ComponentProps } from "react";
 import { cx, interactive } from "./styles";
 
 const shapes = {
-  square: "h-10 w-11 rounded-tile",
-  round: "size-13 rounded-full",
+  square: "h-10 w-11 rounded-tile border-line-soft",
+  round: "size-13 rounded-full border-line-soft",
+  plain: "size-9 rounded-full border-transparent",
 };
 
 type Props = Omit<ComponentProps<"button">, "children"> & {
@@ -28,7 +29,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cx(
-        "inline-flex shrink-0 items-center justify-center border border-line-soft enabled:hovered:border-line enabled:hovered:bg-mint-soft enabled:pressed:scale-95",
+        "inline-flex shrink-0 items-center justify-center border enabled:hovered:border-line enabled:hovered:bg-mint-soft enabled:pressed:scale-95",
         interactive,
         shapes[shape],
         className,

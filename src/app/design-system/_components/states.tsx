@@ -2,6 +2,11 @@ import { Bell, Box, Heart, House, Image as ImageIcon, Mail, Sparkles, Tag } from
 import type { ReactNode } from "react";
 import { AccountButton } from "@/components/ui/account-button";
 import { ActionCard } from "@/components/ui/action-card";
+import { AdTile } from "@/components/ui/ad-tile";
+import { Badge } from "@/components/ui/badge";
+import { ChatRow } from "@/components/ui/chat-row";
+import { Frame } from "@/components/ui/frame";
+import { Message } from "@/components/ui/message";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ChoicePill } from "@/components/ui/choice-pill";
@@ -13,6 +18,8 @@ import { Panel } from "@/components/ui/panel";
 import { PasswordField } from "@/components/ui/password-field";
 import { TextField } from "@/components/ui/text-field";
 import avatar from "../_assets/avatar.png";
+import perfume from "../_assets/perfume.png";
+import { InputStates } from "./studio-states";
 
 const variants = ["primary", "action", "secondary", "ghost"] as const;
 
@@ -256,6 +263,47 @@ export function States() {
               <AccountButton avatar={avatar} open />
             </State>
           </Row>
+        </div>
+      </Panel>
+
+      <Panel title="Studio">
+        <div className="mt-3">
+          <Row label="Ad tile">
+            {(["succeeded", "queued", "running", "failed"] as const).map((status) => (
+              <State key={status} name={status} className="w-32">
+                <AdTile status={status} src={perfume.src} label="Ad 1" />
+              </State>
+            ))}
+            <State name="selected" className="w-32">
+              <AdTile status="succeeded" src={perfume.src} label="Ad 2" selected />
+            </State>
+          </Row>
+          <Row label="Chat row">
+            {[false, true].map((active) => (
+              <State key={String(active)} name={active ? "active" : "default"} className="w-72">
+                <ChatRow href="#" thumbnail={perfume} title="Perfume Campaign" time="10:24" active={active} />
+              </State>
+            ))}
+          </Row>
+          <Row label="Message">
+            {(["user", "assistant"] as const).map((from) => (
+              <State key={from} name={from} className="w-80">
+                <Message from={from} time="10:24">
+                  {from === "user" ? "A luxury perfume campaign." : "Here are 3 ads."}
+                </Message>
+              </State>
+            ))}
+          </Row>
+          <Row label="Frame, soft badge">
+            <Frame className="w-72">
+              <div className="p-2">
+                <Badge tone="soft">AI product ad generator</Badge>
+              </div>
+            </Frame>
+          </Row>
+          <div className="mt-4">
+            <InputStates />
+          </div>
         </div>
       </Panel>
 
