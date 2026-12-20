@@ -15,7 +15,7 @@ export function AccountButton({
       aria-label="Account menu"
       aria-expanded={open}
       className={cx(
-        "inline-flex items-center gap-4 rounded-full hovered:bg-sand",
+        "inline-flex items-center gap-1 rounded-full sm:gap-4 hovered:bg-sand",
         interactive,
         className,
       )}
@@ -28,7 +28,7 @@ export function AccountButton({
         height={54}
         className="size-13.5 rounded-full object-cover"
       />
-      <ChevronDown className={cx("size-6 transition", open && "rotate-180")} aria-hidden="true" />
+      <ChevronDown className={cx("size-6 shrink-0 transition", open && "rotate-180")} aria-hidden="true" />
     </button>
   );
 }

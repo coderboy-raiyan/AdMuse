@@ -13,8 +13,8 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cx("inline-flex items-center gap-4", className)}>
-      <LogoMark className="h-8 w-16" />
+    <span className={cx("inline-flex items-center gap-2 sm:gap-4", className)}>
+      <LogoMark className="h-6 w-12 sm:h-8 sm:w-16" />
       <span className="font-display text-wordmark font-bold">AdMuse</span>
     </span>
   );

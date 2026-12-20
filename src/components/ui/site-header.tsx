@@ -17,7 +17,7 @@ export function SiteHeader({
   avatar: ImageProps["src"];
 }) {
   return (
-    <header className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-panel border border-line px-4 py-2.5 xl:grid-cols-[1fr_auto_1fr] xl:pr-6 xl:pl-11">
+    <header className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-panel border border-line px-3 py-2.5 sm:px-4 xl:grid-cols-[1fr_auto_1fr] xl:pr-6 xl:pl-11">
       <Logo />
       <nav
         aria-label="Main"
@@ -34,7 +34,7 @@ export function SiteHeader({
         <div className="order-4 col-span-2 justify-self-center xl:order-none">
           <CreditsPill credits={credits} />
         </div>
-        <div className="col-start-2 row-start-1 flex items-center gap-3 xl:gap-8">
+        <div className="col-start-2 row-start-1 flex items-center gap-2 sm:gap-3 xl:gap-8">
           <IconButton icon={Bell} label="Notifications" shape="round" />
           <AccountButton avatar={avatar} />
         </div>

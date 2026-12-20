@@ -28,14 +28,14 @@ export function ChatRow({
       <Link
         href={href}
         aria-current={active ? "page" : undefined}
-        className={cx("flex min-w-0 flex-1 items-center gap-3.5 rounded-card p-2", focusRing)}
+        className={cx("flex min-w-0 flex-1 items-center gap-3 rounded-card p-1.5", focusRing)}
       >
         <Image
           src={thumbnail}
           alt=""
-          width={66}
-          height={66}
-          className="size-16.5 shrink-0 rounded-tile object-cover"
+          width={64}
+          height={64}
+          className="size-16 shrink-0 rounded-tile object-cover"
         />
         <span className="min-w-0">
           <span className="block truncate text-ui font-medium">{title}</span>

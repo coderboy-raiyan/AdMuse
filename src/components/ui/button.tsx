@@ -12,6 +12,9 @@ const variants = {
   ghost: "border-mint-soft bg-mint-soft enabled:hovered:border-teal enabled:hovered:bg-mint",
 };
 
+/** "sm" is narrower, for a row of several actions. */
+const sizes = { md: "gap-3 px-5", sm: "gap-2 px-3.5" };
+
 // Links are never disabled, so their variants react without `enabled:`.
 const linkVariants: Record<keyof typeof variants, string> = {
   primary: "border-black bg-black text-cream hovered:bg-ink hovered:shadow-glow-teal",
@@ -21,19 +24,24 @@ const linkVariants: Record<keyof typeof variants, string> = {
 };
 
 const shape =
-  "inline-flex h-10 items-center justify-center gap-3 rounded-full border px-5 font-display text-ui font-semibold tracking-caps whitespace-nowrap uppercase";
+  "inline-flex h-10 items-center justify-center rounded-full border font-display text-ui font-semibold tracking-caps whitespace-nowrap uppercase";
 
 /** A link drawn as a button: navigation and downloads stay real anchors. */
 export function ButtonLink({
   variant = "primary",
   icon: Icon,
+  size = "md",
   className,
   children,
   ...props
-}: ComponentProps<typeof Link> & { variant?: keyof typeof variants; icon?: LucideIcon }) {
+}: ComponentProps<typeof Link> & {
+  variant?: keyof typeof variants;
+  icon?: LucideIcon;
+  size?: keyof typeof sizes;
+}) {
   return (
     <Link
-      className={cx(shape, "transition", focusRing, linkVariants[variant], className)}
+      className={cx(shape, sizes[size], "transition", focusRing, linkVariants[variant], className)}
       {...props}
     >
       {Icon && <Icon className="size-5" aria-hidden="true" />}
@@ -46,12 +54,14 @@ export type ButtonProps = ComponentProps<"button"> & {
   variant?: keyof typeof variants;
   icon?: LucideIcon;
   loading?: boolean;
+  size?: keyof typeof sizes;
 };
 
 export function Button({
   variant = "primary",
   icon: Icon,
   loading = false,
+  size = "md",
   className,
   children,
   disabled,
@@ -65,6 +75,7 @@ export function Button({
       aria-busy={loading || undefined}
       className={cx(
         shape,
+        sizes[size],
         "enabled:pressed:scale-95 disabled:aria-busy:cursor-wait disabled:aria-busy:opacity-100",
         interactive,
         variants[variant],

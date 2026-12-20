@@ -5,7 +5,7 @@ import { cx, interactive } from "./styles";
 const shapes = {
   square: "h-10 w-11 rounded-tile border-line-soft",
   round: "size-13 rounded-full border-line-soft",
-  plain: "size-9 rounded-full border-transparent",
+  plain: "size-8 rounded-full border-transparent",
 };
 
 type Props = Omit<ComponentProps<"button">, "children"> & {
