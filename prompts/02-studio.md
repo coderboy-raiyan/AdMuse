@@ -1,6 +1,6 @@
 # 02 · Studio (sample data)
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -117,10 +117,10 @@ No generations, no Cloudinary.
 - [x] 1. Types, sample data, data layer, stub auth, sample image files (check: typecheck).
 - [x] 2. New components in `components/ui/`, shown on `/design-system` (check: lint, typecheck, screenshot).
 - [x] 3. Status text and input checks with tests (check: `npm test`).
-- [ ] 4. `/c/[chatId]` with loading, error and not-found (check: every sample chat renders).
-- [ ] 5. `/` empty state with upload and prompt checks (check: bad file and empty prompt show errors).
-- [ ] 6. Screenshot both routes at 1440 and 390 px, compare, fix (check: `scrollWidth` equals the viewport).
-- [ ] 7. Lint, typecheck, tests, build.
+- [x] 4. `/c/[chatId]` with loading, error and not-found (check: every sample chat renders).
+- [x] 5. `/` empty state with upload and prompt checks (check: bad file and empty prompt show errors).
+- [x] 6. Screenshot both routes at 1440 and 390 px, compare, fix (check: `scrollWidth` equals the viewport).
+- [x] 7. Lint, typecheck, tests, build.
 
 ## Files
 
@@ -149,4 +149,19 @@ No generations, no Cloudinary.
 
 ## Result
 
+Shipped as planned. Differences:
+
+- Also added to the design system: `Disclosure` (the phone "Chats" fold), `ButtonLink`, `Button size="sm"` (four pills fit the chat column), a `plain` `IconButton`, `LogoMark`.
+- `SiteHeader`, `Logo` and `AccountButton` are tighter below `sm`: at 375 px the account chevron was squeezed away.
+- One `app/error.tsx` covers both routes instead of one under `c/[chatId]`.
+- A chat has two rounds, so the columns scroll inside and open at the latest turn.
+
+Checks: lint, typecheck, 3 tests and build pass. No sideways scroll at 375, 390, 768 and 1440 px. Picking a variation, resize, download (HTTP 200, right file name), Edit, the upload and prompt errors, not found, loading and error states were run in the browser. Only `lib/data/` imports the sample rows.
+
+Still different from the design: 188 credits, not 240; status text instead of the assistant's question; messages show the uploaded photo; the preview is 4:5 (shorter than drawn); peach and sage are soft; chat titles come from sample data only.
+
+One-pass prompt: "Build the studio from the image on sample data: `/` empty state and `/c/[chatId]`, read through `lib/data/`, add missing pieces to the design system, show waiting, generating, done and failed ads, no pretend generator."
+
 ## What we learned
+
+The seam that lets a database arrive later is a data shape, not an interface: pages call two read functions that return plain objects, and nothing below them knows the rows are invented. Putting the loading boundary in before there is anything slow to load means the swap doesn't touch a component. Writes are not covered: that half of the seam is still to be designed.
