@@ -114,7 +114,7 @@ No generations, no Cloudinary.
 
 ## Steps
 
-- [ ] 1. Types, sample data, data layer, stub auth, sample image files (check: typecheck).
+- [x] 1. Types, sample data, data layer, stub auth, sample image files (check: typecheck).
 - [ ] 2. New components in `components/ui/`, shown on `/design-system` (check: lint, typecheck, screenshot).
 - [ ] 3. Status text and input checks with tests (check: `npm test`).
 - [ ] 4. `/c/[chatId]` with loading, error and not-found (check: every sample chat renders).
