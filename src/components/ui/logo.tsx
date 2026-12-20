@@ -1,0 +1,14 @@
+import { cx } from "./styles";
+
+export function Logo({ className }: { className?: string }) {
+  return (
+    <span className={cx("inline-flex items-center gap-4", className)}>
+      <svg viewBox="0 0 65 32" className="h-8 w-16 fill-teal-bright" aria-hidden="true">
+        <circle cx="9" cy="9" r="9" />
+        <path d="M37 0v10c0 13-7 22-19 22V20C18 7 25 0 37 0Z" />
+        <path d="M65 0v10c-9 0-8 22-23 22V20C42 7 50 0 65 0Z" />
+      </svg>
+      <span className="font-display text-wordmark font-bold">AdMuse</span>
+    </span>
+  );
+}
