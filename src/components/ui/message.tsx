@@ -28,7 +28,7 @@ export function Message({
         )}
         <span className="sr-only">{from === "user" ? "You" : "AdMuse"}</span>
       </span>
-      <div className="min-w-0 flex-1 rounded-card border border-line-soft px-5 pt-2.5 pb-1.5">
+      <div className="min-w-0 flex-1 rounded-card border border-line-soft px-5 py-3">
         {children}
         <p className="text-right text-micro text-muted">{time}</p>
       </div>

@@ -29,7 +29,7 @@ export function ActionCard({
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-ui font-bold">{title}</span>
-        <span className="mt-1 block text-tiny text-muted">{description}</span>
+        <span className="mt-1 block text-micro text-muted">{description}</span>
       </span>
       <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-line-soft">
         <ArrowRight className="size-4" aria-hidden="true" />

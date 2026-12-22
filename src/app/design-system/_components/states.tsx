@@ -289,7 +289,7 @@ export function States() {
             {(["user", "assistant"] as const).map((from) => (
               <State key={from} name={from} className="w-80">
                 <Message from={from} time="10:24">
-                  {from === "user" ? "A luxury perfume campaign." : "Here are 3 ads."}
+                  {from === "user" ? "A luxury perfume campaign." : "3 ads ready"}
                 </Message>
               </State>
             ))}

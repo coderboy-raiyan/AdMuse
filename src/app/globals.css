@@ -110,6 +110,12 @@
   background: linear-gradient(90deg, var(--color-teal-bright), var(--color-teal), var(--color-mint));
 }
 
+/* A thin scrollbar in our own colors, for columns that scroll inside a panel. */
+@utility scrollbar-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-soft) transparent;
+}
+
 @layer base {
   body {
     background: var(--color-cream);

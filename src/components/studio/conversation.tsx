@@ -1,10 +1,9 @@
 "use client";
 
-import { Crop, Download, Pencil, Plus, Sparkles, Zap } from "lucide-react";
+import { Crop, Download, ImagePlus, Pencil, Plus } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { AdPlaceholder, AdTile } from "@/components/ui/ad-tile";
-import { Badge } from "@/components/ui/badge";
 import { Barcode } from "@/components/ui/barcode";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ChoicePill } from "@/components/ui/choice-pill";
@@ -29,15 +28,6 @@ export function Conversation({ chat }: { chat: Chat }) {
   const [notice, setNotice] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const file = useRef<HTMLInputElement>(null);
-  const log = useRef<HTMLOListElement>(null);
-
-  // Open at the latest turn. The next frame, so the list has its final height.
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      log.current?.scrollTo({ top: log.current.scrollHeight });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
 
   const rounds = chat.messages.flatMap((message) =>
     message.role === "assistant" ? [message.ads] : [],
@@ -94,40 +84,39 @@ export function Conversation({ chat }: { chat: Chat }) {
   return (
     <>
       <Frame aria-label="Conversation" className="flex min-h-0 flex-col gap-4">
-        <div className="px-3 pt-2">
-          <Badge tone="soft" icon={Zap}>
-            AI product ad generator
-          </Badge>
-        </div>
-        <h1 className="sr-only">{chat.title}</h1>
+        <h1 className="truncate px-6 pt-2 font-display text-lead font-semibold">{chat.title}</h1>
 
-        <ol ref={log} className="flex min-h-0 flex-1 flex-col gap-5 p-1 xl:overflow-y-auto">
-          {chat.messages.map((message) => (
-            <li key={message.id} className="flex shrink-0 flex-col gap-4">
-              <Message from={message.role} time={message.time}>
-                {message.role === "user" ? (
-                  <>
-                    <p className="text-body wrap-break-word">{message.text}</p>
-                    {message.photo && (
-                      <ImageTile
-                        src={message.photo.src}
-                        alt="Uploaded product photo"
-                        width={64}
-                        height={64}
-                        className="mt-2 size-16"
-                      />
-                    )}
-                  </>
-                ) : (
-                  <p className="text-body">{statusLine(message.ads)}</p>
+        {/* A reversed column starts scrolled to its end, so the chat opens at the latest turn at any
+            window size. mb-auto keeps a short chat at the top. */}
+        <div className="flex min-h-0 flex-1 flex-col-reverse scrollbar-quiet xl:overflow-y-auto">
+          <ol className="mb-auto flex shrink-0 flex-col gap-5 p-1">
+            {chat.messages.map((message) => (
+              <li key={message.id} className="flex shrink-0 flex-col gap-4">
+                <Message from={message.role} time={message.time}>
+                  {message.role === "user" ? (
+                    <>
+                      <p className="text-body wrap-break-word">{message.text}</p>
+                      {message.photo && (
+                        <ImageTile
+                          src={message.photo.src}
+                          alt="Uploaded product photo"
+                          width={64}
+                          height={64}
+                          className="mt-2 size-16"
+                        />
+                      )}
+                    </>
+                  ) : (
+                    <p className="text-body">{statusLine(message.ads)}</p>
+                  )}
+                </Message>
+                {message.role === "assistant" && (
+                  <AdGrid ads={message.ads} selectedId={selectedId} onSelect={setSelectedId} />
                 )}
-              </Message>
-              {message.role === "assistant" && (
-                <AdGrid ads={message.ads} selectedId={selectedId} onSelect={setSelectedId} />
-              )}
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <form id="studio-prompt" onSubmit={submit} noValidate>
           <PromptBox
@@ -164,7 +153,7 @@ export function Conversation({ chat }: { chat: Chat }) {
         </p>
 
         <div className="grid grid-cols-2 gap-2 pb-1 sm:flex sm:flex-wrap sm:justify-center">
-          <Button variant="action" size="sm" icon={Sparkles} type="submit" form="studio-prompt">
+          <Button variant="action" size="sm" icon={ImagePlus} type="submit" form="studio-prompt">
             Generate
           </Button>
           {inChat.edit}

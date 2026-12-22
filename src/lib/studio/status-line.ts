@@ -16,7 +16,8 @@ export function statusLine(ads: Pick<Ad, "status">[]): string {
   const done = count("succeeded");
   const failed = count("failed");
   const parts: string[] = [];
-  if (done > 0) parts.push(`Here ${done === 1 ? "is" : "are"} ${plural(done)}.`);
-  if (failed > 0) parts.push(`${plural(failed)} failed · you weren't charged.`);
-  return parts.join(" ");
+  if (done > 0) parts.push(`${plural(done)} ready`);
+  // After "1 ad ready" the word "ads" is already said.
+  if (failed > 0) parts.push(`${done > 0 ? failed : plural(failed)} failed, not charged`);
+  return parts.join(" · ");
 }

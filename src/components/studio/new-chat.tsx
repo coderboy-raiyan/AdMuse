@@ -1,9 +1,8 @@
 "use client";
 
-import { Gem, Sparkles, Sun, Trees, Zap } from "lucide-react";
+import { Gem, ImagePlus, Sun, Trees } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ActionCard } from "@/components/ui/action-card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ChoicePill } from "@/components/ui/choice-pill";
 import { Frame } from "@/components/ui/frame";
@@ -15,19 +14,19 @@ const starters = [
   {
     icon: Gem,
     title: "Luxury",
-    description: "Soft light, flowers, elegant.",
+    description: "Soft light, flowers, elegant",
     prompt: "A luxury campaign with soft light and fresh flowers.",
   },
   {
     icon: Sun,
     title: "Clean",
-    description: "Bright, simple, minimal.",
+    description: "Bright, simple, minimal",
     prompt: "A bright, minimal ad on a plain, soft-coloured background.",
   },
   {
     icon: Trees,
     title: "Outdoor",
-    description: "Natural light and texture.",
+    description: "Natural light and texture",
     prompt: "An outdoor scene with natural morning light and stone textures.",
   },
 ];
@@ -64,14 +63,11 @@ export function NewChat() {
   }
 
   return (
-    <Frame aria-label="New chat" className="flex min-h-0 flex-col xl:col-span-2 xl:overflow-y-auto">
+    <Frame aria-label="New chat" className="flex min-h-0 flex-col xl:col-span-2 xl:overflow-y-auto scrollbar-quiet">
       <form onSubmit={submit} noValidate className="m-auto flex w-full max-w-xl flex-col gap-4 py-3">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <Badge tone="soft" icon={Zap}>
-            AI product ad generator
-          </Badge>
-          <h1 className="font-display text-h2 font-bold uppercase">Make an ad from one photo</h1>
-        </div>
+        <h1 className="text-center text-balance font-display text-h2 font-bold uppercase">
+          Make an ad from one photo
+        </h1>
 
         <UploadZone
           photo={photo}
@@ -107,7 +103,7 @@ export function NewChat() {
               </ChoicePill>
             ))}
           </div>
-          <Button variant="action" icon={Sparkles} type="submit">
+          <Button variant="action" icon={ImagePlus} type="submit">
             Generate
           </Button>
         </div>
