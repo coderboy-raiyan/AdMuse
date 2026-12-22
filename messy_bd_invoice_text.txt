@@ -1,0 +1,47 @@
+INVOICE / BILL
+==============
+M/S. Bismillah Trading Corp.
+Prop: Md. Rafiqul Islam
+Shop # 14, Ground Floor, Gulistan Market, Dhaka-1000
+Mob: 01711-000000, 01911-000000 (bKash personal)
+BIN: 001234567-0102
+
+To:
+bhaijan enterprise
+uttara sector 7, road 12, house 45 (near zam zam tower)
+dhaka 1230
+phn: 01819xxxxxx
+
+Bill No: INV-2026/12/089   Date: 22-12-2026 (late entry)
+Challan no: 451
+
+SL | Item Description | Qty | Rate (Tk) | Amount
+----------------------------------------------------
+1.  Chinigura Rice (50kg sack)  x  5  bags  @ 6,200/- = 31000
+2. Soyabean Oil (Rupchanda 5L)   10 pcs    920 taka   9,200.00
+3.   Sugar (Deshi)  ---  25 kg   *  135    = 3375
+4. Dal (Mosur, deshi)  10kg   @140   1400
+5. Transport / Van bhara (Gulistan to Uttara pick up) == 1500/- (fixed)
+6. Labour charge (loading/unloading) -- 400
+
+----------------------------------------------------
+Sub Total:  46,875/-
+Add: 15% VAT (Mushak 6.3 included) ??? -> wait, 5% VAT on oil/sugar? let's put approx 1,200/- (adjust later)
+Discount (special customer) : (-) 575/-
+----------------------------------------------------
+TOTAL PAYABLE: 47,500/- BDT
+
+(In words: Forty Seven Thousand Five Hundred Taka Only)
+
+Paid via bKash (TrxID: 9K8L7M6N5P) = 20,000/-
+Cash Paid to driver = 10,000/-
+DUE / BAKI: 17,500/- (Please clear within 7 days via DBBL or City Bank)
+
+Notes:
+- 2 oil bottles carton slightly damaged, checked by manager.
+- Goods once sold will not be returned without challan copy.
+- Next order confirmation by Thursday!
+
+___________________
+Authorized Sign
+(Rafiq)

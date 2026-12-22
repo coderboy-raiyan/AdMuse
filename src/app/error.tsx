@@ -1,8 +1,8 @@
 "use client";
 
-import { RotateCw } from "lucide-react";
 import { StateScreen } from "@/components/studio/state-screen";
 import { Button } from "@/components/ui/button";
+import { RotateCw } from "lucide-react";
 
 export default function Error({ retry }: { retry: () => void }) {
   return (

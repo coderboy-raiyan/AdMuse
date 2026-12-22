@@ -48,6 +48,13 @@
       "skillPath": "skills/platform/cloudinary-upload/SKILL.md",
       "source": "cloudinary-devs/skills",
       "sourceType": "github"
+    },
+    "invoice-generator": {
+      "commit": "be1f922e41b3cd33593b4be32bd82f3d1bca045c",
+      "computedHash": "cb593cc8e631c9f52f1d3fa4af3902ccd7bcdebeed6a46cf914331eede74e803",
+      "skillPath": "SKILL.md",
+      "source": "hasinhayder/invoice-generator-skill",
+      "sourceType": "github"
     }
   },
   "version": 2
